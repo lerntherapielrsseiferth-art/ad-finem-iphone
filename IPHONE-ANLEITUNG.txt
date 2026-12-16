@@ -1,0 +1,47 @@
+AD FINEM ALS IPHONE-APP
+=======================
+
+Vorweg: Apple erlaubt das Bauen von iPhone-Apps nur auf einem Mac (Xcode).
+Dieses Paket ist das fertige Xcode-Projekt – es fehlt nur noch der Bau-Schritt.
+
+Weg 0 – sofort und kostenlos (kein Mac nötig)
+   Die Web-Fassung auf dem iPhone in Safari öffnen → Teilen → „Zum Home-Bildschirm“.
+   Ad finem startet dann mit eigenem Icon, ohne Browserleiste und offline.
+
+Weg 1 – mit einem Mac (eigener oder geliehener)
+   1. Xcode aus dem App Store installieren, außerdem Node.js (nodejs.org).
+   2. Diesen Ordner entpacken, im Terminal hineinwechseln:
+        npm install
+        npx cap sync ios
+        npx cap open ios
+   3. In Xcode links „App“ anklicken → „Signing & Capabilities“ → bei „Team“
+      die eigene Apple-ID wählen (kostenlose Apple-ID reicht zum Ausprobieren).
+   4. iPhone per Kabel anschließen, oben als Ziel auswählen, ▶ drücken.
+      Mit kostenloser Apple-ID läuft die App 7 Tage, dann neu aufspielen.
+      Auf dem iPhone ggf. Einstellungen → Datenschutz → Entwicklermodus einschalten.
+
+Weg 2 – ohne Mac, über GitHub (Mac in der Cloud)
+   1. Bei github.com ein neues Repository anlegen und den Inhalt dieses Ordners
+      hochladen (die Datei .github/workflows/ios.yml muss mit hinein).
+   2. Unter „Actions“ läuft dann automatisch ein Probebau auf einem Mac.
+   3. Für eine echte App auf dem iPhone / im App Store: Apple-Developer-Programm
+      (99 US-Dollar pro Jahr), dann in App Store Connect die App
+      „de.adfinem.latein“ anlegen und einen API-Schlüssel erzeugen
+      (Benutzer und Zugriff → Integrationen). Die vier Werte, die oben in
+      ios.yml beschrieben sind, als Repository-Secrets eintragen. Danach baut
+      GitHub die App, signiert sie und lädt sie zu TestFlight hoch – von dort
+      auf jedes iPhone installierbar und für den App Store einreichbar.
+
+Was die iPhone-App kann
+   - läuft komplett offline, der Lernstand bleibt in der App gespeichert
+   - Vorlesen der lateinischen Wörter (auch bei eingeschaltetem Stumm-Schalter)
+   - Lernzettel drucken oder als PDF sichern (über den iOS-Druckdialog)
+   - Lehrfilm und alle Bereiche wie in der Web-Fassung
+
+Nach Änderungen an der App
+   Neue index.html nach www/ kopieren, die Version erhöhen
+   (in Xcode oder MARKETING_VERSION in ios/App/App.xcodeproj), dann
+   npx cap sync ios.
+
+Lernstand umziehen (Browser → App) wie gewohnt über
+Start → „Lernstand sichern und übertragen“.

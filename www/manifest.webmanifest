@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "Ad finem – Latein lernen",
+  "short_name": "Ad finem",
+  "description": "Latein lernen mit Pontes und Cursus: Vokabeln, Formen, Grammatik, Übersetzen, Kultur und Klassenarbeitstraining. Kostenlos, ohne Anmeldung, auch offline.",
+  "lang": "de",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0a6ac0",
+  "theme_color": "#0a6ac0",
+  "categories": ["education", "books"],
+  "launch_handler": {"client_mode": "focus-existing"},
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Vokabeln üben", "short_name": "Vokabeln", "url": "./#vokabeln", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}]},
+    {"name": "Formen trainieren", "short_name": "Formen", "url": "./#formen", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}]},
+    {"name": "Klassenarbeitstraining", "short_name": "Training", "url": "./#arbeit", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}]},
+    {"name": "Fehler wiederholen", "short_name": "Fehler", "url": "./#fehler", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}]}
+  ],
+  "screenshots": [
+    {"src": "screenshot-mobil.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Startseite mit Lernstand und Tab-Leiste"},
+    {"src": "screenshot-breit.png", "sizes": "1280x800", "type": "image/png", "form_factor": "wide", "label": "Vokabeltrainer am Laptop"}
+  ]
+}

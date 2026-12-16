@@ -1,0 +1,7 @@
+{
+  "appId": "de.adfinem.latein",
+  "appName": "Ad finem",
+  "webDir": "www",
+  "backgroundColor": "#0a6ac0",
+  "ios": { "contentInset": "never", "backgroundColor": "#0a6ac0", "scrollEnabled": true, "allowsLinkPreview": false }
+}

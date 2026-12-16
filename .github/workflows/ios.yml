@@ -1,0 +1,57 @@
+# Baut die iPhone-App "Ad finem" auf einem Mac von GitHub (kostenlos für öffentliche Repos,
+# bei privaten Repos zählen Mac-Minuten 10-fach).
+#  - Ohne Geheimnisse: Probebau für den Simulator (prüft, dass alles kompiliert).
+#  - Mit Geheimnissen: signiert die App und lädt sie zu TestFlight hoch.
+#    Benötigte Repository-Secrets (Settings → Secrets and variables → Actions):
+#      APPLE_TEAM_ID          10-stellige Team-ID aus developer.apple.com → Membership
+#      ASC_KEY_ID             Key-ID eines App-Store-Connect-API-Schlüssels (Rolle: App Manager)
+#      ASC_ISSUER_ID          Issuer-ID von derselben Seite
+#      ASC_KEY_P8_BASE64      Inhalt der .p8-Datei, base64-kodiert (base64 -i AuthKey_XXXX.p8)
+name: iOS-App bauen
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: macos-15
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci || npm install
+      - run: npx cap sync ios
+      - name: Probebau (Simulator)
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build | tail -n 40
+      - name: Signieren und zu TestFlight hochladen
+        if: env.ASC_KEY_ID != ''
+        run: |
+          KEY="$RUNNER_TEMP/AuthKey.p8"; echo "$ASC_KEY_P8_BASE64" | base64 --decode > "$KEY"
+          BUILD=$(( 4400 + GITHUB_RUN_NUMBER ))
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CODE_SIGN_STYLE=Automatic CURRENT_PROJECT_VERSION=$BUILD \
+            -allowProvisioningUpdates -authenticationKeyPath "$KEY" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" archive
+          cat > "$RUNNER_TEMP/export.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$APPLE_TEAM_ID</string>
+            <key>signingStyle</key><string>automatic</string>
+          </dict></plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/export.plist" -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates -authenticationKeyPath "$KEY" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
