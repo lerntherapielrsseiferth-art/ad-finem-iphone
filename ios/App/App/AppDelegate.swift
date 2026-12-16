@@ -54,7 +54,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 /// Ad finem: Capacitor-Ansicht mit Drucken (Lernzettel) und heller Statusleiste auf dem blauen Kopfbalken.
 class AdFinemViewController: CAPBridgeViewController, WKScriptMessageHandler {
-    override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
+    
 
     override func capacitorDidLoad() {
         super.capacitorDidLoad()
