@@ -8,4 +8,4 @@ workflows:
     scripts:
       - npm ci || npm install
       - npx cap sync ios
-      - xcodebuild -project ios/App/App.xcodeproj -scheme App -sdk iphonesimulator CODE_SIGNING_ALLOWED=NO build
+      - xcodebuild -project ios/App/App.xcodeproj -scheme App -sdk iphonesimulator IPHONEOS_DEPLOYMENT_TARGET=15.0 CODE_SIGNING_ALLOWED=NO build
