@@ -1,0 +1,11 @@
+workflows:
+  ios-test:
+    name: iPhone Testbau
+    instance_type: mac_mini_m2
+    environment:
+      node: 22
+      xcode: latest
+    scripts:
+      - npm ci || npm install
+      - npx cap sync ios
+      - xcodebuild -project ios/App/App.xcodeproj -scheme App -sdk iphonesimulator CODE_SIGNING_ALLOWED=NO build
